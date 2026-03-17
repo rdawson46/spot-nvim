@@ -25,7 +25,7 @@ Use your favorite plugin manager. For example, with [lazy.nvim](https://github.c
 ## Setup
 
 1. Create a Spotify App at the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Add http://localhost:8888/callback to your Redirect URIs.
+2. Add http://127.0.0.1:8888/callback to your Redirect URIs.
 3. Run :SpotifyAuth in Neovim to link your account.
 
 ## Commands

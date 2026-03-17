@@ -5,7 +5,7 @@ local config = require("spot-nvim.config")
 local api = require("spot-nvim.api")
 
 local PORT = 8888
-local REDIRECT_URI = "http://localhost:" .. PORT .. "/callback"
+local REDIRECT_URI = "http://127.0.0.1:" .. PORT .. "/callback"
 local SCOPES = "user-read-playback-state user-modify-playback-state"
 
 function M.authenticate()

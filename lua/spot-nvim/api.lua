@@ -60,7 +60,7 @@ function M.exchange_code(code)
         return false, "Missing client_id or client_secret"
     end
 
-    local redirect_uri = "http://localhost:8888/callback"
+    local redirect_uri = "http://127.0.0.1:8888/callback"
     local cmd = {
         "curl",
         "-s",
@@ -135,7 +135,7 @@ end
 -- Note on Authentication:
 -- To get the initial token, you can:
 -- 1. Call `require('spot-nvim').authenticate()` which will open your browser.
--- 2. Ensure your Spotify App has `http://localhost:8888/callback` as a redirect URI.
+-- 2. Ensure your Spotify App has `http://127.0.0.1:8888/callback` as a redirect URI.
 
 function M.get_current_playing()
     return request("GET", "/me/player/currently-playing")

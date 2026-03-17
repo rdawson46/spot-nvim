@@ -25,7 +25,8 @@ function M.get_current_playing()
     local result, error = api.get_current_playing()
 
     if error ~= "" or result == nil or result.item == nil then
-        return nil, error ~= "" and error or "nothing playing"
+        print(error ~= nil and error or "Nothing playing")
+        return
     end
 
     local item = result.item
@@ -34,11 +35,25 @@ function M.get_current_playing()
         table.insert(artists, artist.name)
     end
 
-    return {
-        song = item.name,
-        artists = artists,
-        album = item.album and item.album.name or nil
-    }
+
+    local artist_str = table.concat(artists, ", ")
+
+    local song_str = ""
+    if item.album and item.album.name then
+        song_str = string.format("%s (%s)", item.name, item.album.name)
+    else
+        song_str = string.format("%s", item.name)
+    end
+
+    local final = string.format("%s\n%s", song_str, artist_str)
+
+    local pcall_ok, fidget = pcall(require, "fidget")
+
+    if pcall_ok then
+        fidget.notify(final)
+    else
+        print(final)
+    end
 end
 
 return M

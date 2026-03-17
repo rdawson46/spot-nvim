@@ -48,10 +48,10 @@ local function request(method, endpoint, body, is_retry)
     local success, decoded = pcall(vim.json.decode, result)
     if not success then
         -- Some endpoints return empty body on success (204 No Content)
-        return { success = true }
+        return { success = true }, ""
     end
 
-    return decoded
+    return decoded, ""
 end
 
 function M.exchange_code(code)

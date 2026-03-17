@@ -15,11 +15,30 @@ end
 
 -- Re-expose API and Auth methods
 M.authenticate = auth.authenticate
-M.get_current_playing = api.get_current_playing
 M.skip_next = api.skip_next
 M.skip_prev = api.skip_prev
 M.toggle_play_pause = api.toggle_play_pause
 M.refresh_token = api.refresh_token
 M.save_token = api.save_token
+
+function M.get_current_playing()
+    local result, error = api.get_current_playing()
+
+    if error ~= "" or result == nil or result.item == nil then
+        return nil, error ~= "" and error or "nothing playing"
+    end
+
+    local item = result.item
+    local artists = {}
+    for _, artist in ipairs(item.artists or {}) do
+        table.insert(artists, artist.name)
+    end
+
+    return {
+        song = item.name,
+        artists = artists,
+        album = item.album and item.album.name or nil
+    }
+end
 
 return M

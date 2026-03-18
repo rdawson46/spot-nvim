@@ -45,6 +45,3 @@ spot.skip_prev()
 spot.get_current_playing()
 ```
 
-## License
-
-MIT
